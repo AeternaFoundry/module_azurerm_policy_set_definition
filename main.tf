@@ -29,5 +29,15 @@ resource "azurerm_policy_set_definition" "policy_set_definitions" {
       name                            = policy_definition_group.value.name
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
